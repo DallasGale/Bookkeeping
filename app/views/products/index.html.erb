@@ -1,0 +1,39 @@
+<h1><%= t ".title" %></h1>
+<h2> Products#index</h2>
+<p><%= t "products.index.description" %></p>
+<p>Find me in app/views/products/index.html.erb</p>
+
+
+<% cache @products do %>
+  <ul>
+    <% @products.each do |product| %>
+    <li>
+      <div class="flex flex-row">
+        <div class="flex flex-row">
+          <div class="thumbnail">
+            <% if product.featured_image.attached? %>
+              <%= image_tag product.featured_image %>
+            <% else %>
+              <img src="https://placehold.co/100x100" />
+            <% end %>
+          </div>
+
+          Available: <%= product.inventory_count %>
+          <%= link_to product.name, product %>
+        </div>
+
+        <% if authenticated? %>
+          <div class="flex flex-row">
+            <%= button_to "Delete", product, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+            <%= link_to "Edit", edit_product_path(product) %>
+          </div>
+        <% end %>
+        
+      </div>
+    </li>
+    <% end %>
+  </ul>
+<% end %>
+
+
+<%= (link_to "New Product", new_product_path, class: "link-button") if authenticated? %>

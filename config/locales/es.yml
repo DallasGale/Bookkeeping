@@ -1,0 +1,6 @@
+es: 
+  hello: "Hola mundo"
+  products: 
+    index: 
+      title: "el producto"
+      description: "el desciptp"
